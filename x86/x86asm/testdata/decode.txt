@@ -17628,6 +17628,24 @@ c44104571b|5f5f5f5f5f5f5f5f5f5f5f	64	intel	vxorps ymm11, ymm15, ymmword ptr [r11
 c4410457db|5f5f5f5f5f5f5f5f5f5f5f	64	plan9	VXORPS Y11, Y15, Y11
 c4410457db|5f5f5f5f5f5f5f5f5f5f5f	64	gnu	vxorps %ymm11,%ymm15,%ymm11
 c4410457db|5f5f5f5f5f5f5f5f5f5f5f	64	intel	vxorps ymm11, ymm15, ymm11
+c5fc77|5f5f5f5f5f5f5f5f5f5f5f5f5f	64	plan9	VZEROALL
+c5fc77|5f5f5f5f5f5f5f5f5f5f5f5f5f	64	gnu	vzeroall
+c5fc77|5f5f5f5f5f5f5f5f5f5f5f5f5f	64	intel	vzeroall
+c4e17c77|5f5f5f5f5f5f5f5f5f5f5f5f	64	plan9	VZEROALL
+c4e17c77|5f5f5f5f5f5f5f5f5f5f5f5f	64	gnu	vzeroall
+c4e17c77|5f5f5f5f5f5f5f5f5f5f5f5f	64	intel	vzeroall
+c5f877|5f5f5f5f5f5f5f5f5f5f5f5f5f	64	plan9	VZEROUPPER
+c5f877|5f5f5f5f5f5f5f5f5f5f5f5f5f	64	gnu	vzeroupper
+c5f877|5f5f5f5f5f5f5f5f5f5f5f5f5f	64	intel	vzeroupper
+c4e17877|5f5f5f5f5f5f5f5f5f5f5f5f	64	plan9	VZEROUPPER
+c4e17877|5f5f5f5f5f5f5f5f5f5f5f5f	64	gnu	vzeroupper
+c4e17877|5f5f5f5f5f5f5f5f5f5f5f5f	64	intel	vzeroupper
+c5fc77|90909090909090909090909090	64	plan9	VZEROALL
+c5fc77|90909090909090909090909090	64	gnu	vzeroall
+c5fc77|90909090909090909090909090	64	intel	vzeroall
+c5f877|90909090909090909090909090	64	plan9	VZEROUPPER
+c5f877|90909090909090909090909090	64	gnu	vzeroupper
+c5f877|90909090909090909090909090	64	intel	vzeroupper
 c4e2ed904c7d00|5f5f5f5f5f5f5f5f5f	64	plan9	VPGATHERDQ Y2, 0(BP)(X7*2), Y1
 c4e2ed904c7d00|5f5f5f5f5f5f5f5f5f	64	gnu	vpgatherdq %ymm2,(%rbp,%xmm7,2),%ymm1
 c4e2ed904c7d00|5f5f5f5f5f5f5f5f5f	64	intel	vpgatherdq ymm1, qword ptr [rbp+2*xmm7], ymm2

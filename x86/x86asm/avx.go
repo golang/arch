@@ -148,7 +148,7 @@ func decodeAVX(src []byte, pos int, vex Prefix, vexIndex int, inst Inst, mode in
 			continue
 		}
 
-		if haveModRM {
+		if haveModRM && !c.noModRM {
 			mod := modrm >> 6
 			reg := (modrm >> 3) & 7
 			if c.opdigit != -1 && reg != uint8(c.opdigit) {
@@ -170,6 +170,12 @@ func decodeAVX(src []byte, pos int, vex Prefix, vexIndex int, inst Inst, mode in
 	}
 
 	inst.Op = match.op
+
+	if match.noModRM {
+		// The byte following the opcode, if any, belongs
+		// to the next instruction (e.g. VZEROUPPER).
+		haveModRM = false
+	}
 
 	var mod, reg, rm uint8
 	var sib uint8

@@ -66,6 +66,7 @@ type instruction struct {
 	bcstScale int      // EVEX broadcast scale
 	memBytes  uint8    // Memory width in bytes
 	vsib      bool     // Uses VSIB addressing
+	noModRM   bool     // Has no ModRM byte
 }
 
 var registerArgs = map[string]string{
@@ -138,6 +139,7 @@ func generate() {
 
 		dec.opdigit = findOpdigit(pset)
 		dec.opbyte = findOpbyte(pset)
+		dec.noModRM = !hasModRM(pset)
 
 		// Parse args
 		for _, f := range strings.Fields(inst.Operands) {
@@ -250,6 +252,20 @@ func findOpdigit(pset xeddata.PatternSet) string {
 		return fmt.Sprintf("%d", reg)
 	}
 	return ""
+}
+
+// hasModRM reports whether the pattern has a ModRM byte, i.e. whether
+// it constrains or binds any of the MOD, REG or RM fields.
+// Most VEX/EVEX instructions do, but VZEROALL and VZEROUPPER don't.
+func hasModRM(pset xeddata.PatternSet) bool {
+	for k := range pset {
+		for _, f := range []string{"MOD", "REG", "RM"} {
+			if strings.HasPrefix(k, f+"[") || strings.HasPrefix(k, f+"=") || strings.HasPrefix(k, f+"!=") {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 var opbyteRE = regexp.MustCompile(`0x[0-9A-F]{2}`)
@@ -459,6 +475,7 @@ package x86asm
 	bcstScale int8
 	memBytes  uint8
 	vsib      bool
+	noModRM   bool
 }
 
 `)
@@ -532,6 +549,9 @@ func emitTable(buf *bytes.Buffer, name string, m map[uint8][]*instruction) {
 			}
 			if inst.vsib {
 				fields = append(fields, "vsib: true")
+			}
+			if inst.noModRM {
+				fields = append(fields, "noModRM: true")
 			}
 
 			fmt.Fprintf(buf, "\t\t{%s},\n", strings.Join(fields, ", "))
