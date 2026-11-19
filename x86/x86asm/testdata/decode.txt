@@ -3548,6 +3548,9 @@
 660f6f11|223344556677885f5f5f5f5f	64	gnu	movdqa (%rcx),%xmm2
 660f6f11|223344556677885f5f5f5f5f	64	intel	movdqa xmm2, xmmword ptr [rcx]
 660f6f11|223344556677885f5f5f5f5f	64	plan9	MOVDQA 0(CX), X2
+660f6f0d08000000|5f5f5f5f5f5f5f5f	64	gnu	movdqa 0x8(%rip),%xmm1
+660f6f0d08000000|5f5f5f5f5f5f5f5f	64	intel	movdqa xmm1, xmmword ptr [rip+0x8]
+660f6f0d08000000|5f5f5f5f5f5f5f5f	64	plan9	MOVDQA 0x8(IP), X1
 660f701122|3344556677885f5f5f5f5f	32	intel	pshufd xmm2, xmmword ptr [ecx], 0x22
 660f701122|3344556677885f5f5f5f5f	32	plan9	PSHUFD $0x22, 0(CX), X2
 660f701122|3344556677885f5f5f5f5f	64	gnu	pshufd $0x22,(%rcx),%xmm2
@@ -12685,6 +12688,11 @@ c44105db1b|5f5f5f5f5f5f5f5f5f5f5f	64	intel	vpand ymm11, ymm15, ymmword ptr [r11]
 c44105dbdb|5f5f5f5f5f5f5f5f5f5f5f	64	plan9	VPAND Y11, Y15, Y11
 c44105dbdb|5f5f5f5f5f5f5f5f5f5f5f	64	gnu	vpand %ymm11,%ymm15,%ymm11
 c44105dbdb|5f5f5f5f5f5f5f5f5f5f5f	64	intel	vpand ymm11, ymm15, ymm11
+c5c5db1d08000000|5f5f5f5f5f5f5f5f	32	intel	vpand ymm3, ymm7, ymmword ptr [0x8]
+c5c5db1d08000000|5f5f5f5f5f5f5f5f	32	plan9	VPAND 0x8, Y7, Y3
+c5c5db1d08000000|5f5f5f5f5f5f5f5f	64	gnu	vpand 0x8(%rip),%ymm7,%ymm3
+c5c5db1d08000000|5f5f5f5f5f5f5f5f	64	intel	vpand ymm3, ymm7, ymmword ptr [rip+0x8]
+c5c5db1d08000000|5f5f5f5f5f5f5f5f	64	plan9	VPAND 0x8(IP), Y7, Y3
 c4c131df13|5f5f5f5f5f5f5f5f5f5f5f	64	plan9	VPANDN 0(R11), X9, X2
 c4c131df13|5f5f5f5f5f5f5f5f5f5f5f	64	gnu	vpandn (%r11),%xmm9,%xmm2
 c4c131df13|5f5f5f5f5f5f5f5f5f5f5f	64	intel	vpandn xmm2, xmm9, xmmword ptr [r11]
@@ -19843,6 +19851,9 @@ c4e3f933e9c4|5f5f5f5f5f5f5f5f5f5f	64	intel	kshiftlq k5, k1, 0xc4
 62d1d54058d1|5f5f5f5f5f5f5f5f5f5f	64	plan9	VADDPD Z9, Z21, Z2
 62d1d54058d1|5f5f5f5f5f5f5f5f5f5f	64	gnu	vaddpd %zmm9,%zmm21,%zmm2
 62d1d54058d1|5f5f5f5f5f5f5f5f5f5f	64	intel	vaddpd zmm2, zmm21, zmm9
+62f17d486f0d08000000|5f5f5f5f5f5f	64	gnu	vmovdqa32 0x8(%rip),%zmm1
+62f17d486f0d08000000|5f5f5f5f5f5f	64	intel	vmovdqa32 zmm1, zmmword ptr [rip+0x8]
+62f17d486f0d08000000|5f5f5f5f5f5f	64	plan9	VMOVDQA32 0x8(IP), Z1
 
 4d8dae00ffffff|11223344556677885f5f5f5f5f	64	gnu	lea -0x100(%r14),%r13
 4d8dae00ffffff|11223344556677885f5f5f5f5f	64	intel	lea r13, ptr [r14-0x100]

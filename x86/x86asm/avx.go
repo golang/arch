@@ -240,7 +240,14 @@ func decodeAVX(src []byte, pos int, vex Prefix, vexIndex int, inst Inst, mode in
 			}
 
 			if mod != 3 {
-				if !(mod == 0 && rm&7 == 5) {
+				if mod == 0 && rm&7 == 5 {
+					// In 64-bit mode, mod=0 rm=5 is PC-relative instead
+					// of just disp. See Vol 2A, Table 2-7. In 32-bit
+					// mode it is an absolute address, so leave Base unset.
+					if mode == 64 {
+						mem.Base = RIP
+					}
+				} else {
 					mem.Base = baseRegForBits(addrMode) + Reg(rm)
 				}
 			}
