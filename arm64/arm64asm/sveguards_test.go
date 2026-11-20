@@ -55,7 +55,7 @@ func TestSVEGuardsReject(t *testing.T) {
 	}{
 		{0x2520e48e, 0x2520c48e, "add z14.b, z14.b, #36", "a shifted immediate needs a size above '00'"},
 		{0x4564a267, 0x4524a267, "histseg z7.b, z19.b, z4.b", "HISTSEG has only the byte size: size != '00'"},
-		{0x45926b0a, 0x45126b0a, "pmullb z10.q, z24.d, z18.d", "the size field with size::sh == '001' is reserved"},
+		{0x45926b0a, 0x45126b0a, "pmullb z10.q, z24.d, z18.d", "size[0] == '0' is reserved in PMULLB's <T> form"},
 		{0x841fde84, 0x840fde84, "prfb pldl3keep, p7, [x20,x15]", "Rm == '11111' is reserved in a scalar-plus-scalar prefetch"},
 	}
 	for _, tc := range tests {
