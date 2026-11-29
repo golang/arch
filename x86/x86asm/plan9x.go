@@ -68,21 +68,33 @@ func GoSyntax(inst Inst, pc uint64, symname SymLookup) string {
 		// synonym for the 64-bit MOVQ.
 		op = "MOVL"
 	}
-	if condition := plan9CMOV[inst.Op]; condition != "" {
+	if inst.Op == MOVZX || inst.Op == MOVSX || inst.Op == MOVSXD {
+		// Zero- and sign-extending moves carry both widths in cmd/asm:
+		// MOV{B,W,L}{W,L,Q}{ZX,SX}, except the 16-to-16 forms which
+		// cmd/asm spells MOVZWW and MOVSWW. Non-64-bit MOVSXD (63 /r
+		// without REX.W) has no cmd/asm mnemonic and stays MOVSXD.
+		src := argBytes(&inst, inst.Args[1]) * 8
+		dst := argBytes(&inst, inst.Args[0]) * 8
+		switch {
+		case inst.Op == MOVZX && src == 16 && dst == 16:
+			op = "MOVZWW"
+		case inst.Op == MOVSX && src == 16 && dst == 16:
+			op = "MOVSWW"
+		case inst.Op == MOVSXD && dst != 64:
+			// keep MOVSXD
+		default:
+			ext := "SX"
+			if inst.Op == MOVZX {
+				ext = "ZX"
+			}
+			op = "MOV" + plan9SizeSuffix(src) + plan9SizeSuffix(dst) + ext
+		}
+	} else if condition := plan9CMOV[inst.Op]; condition != "" {
 		s := inst.DataSize
 		if inst.MemBytes != 0 {
 			s = inst.MemBytes * 8
 		}
-		op = "CMOV"
-		switch s {
-		case 16:
-			op += "W"
-		case 32:
-			op += "L"
-		case 64:
-			op += "Q"
-		}
-		op += condition
+		op = "CMOV" + plan9SizeSuffix(s) + condition
 	} else if inst.Op == VFPCLASSPD || inst.Op == VFPCLASSPS || inst.Op == VCVTTPD2DQ || inst.Op == VCVTTPD2UDQ || inst.Op == VCVTTPD2QQ || inst.Op == VCVTTPD2UQQ || inst.Op == VCVTPD2DQ || inst.Op == VCVTPD2UDQ || inst.Op == VCVTPD2QQ || inst.Op == VCVTPD2UQQ || inst.Op == VCVTPD2PS {
 		vexL := 0
 		isEvex := false
@@ -154,16 +166,7 @@ func GoSyntax(inst Inst, pc uint64, symname SymLookup) string {
 				s = 8
 			}
 		}
-		switch s {
-		case 8:
-			op += "B"
-		case 16:
-			op += "W"
-		case 32:
-			op += "L"
-		case 64:
-			op += "Q"
-		}
+		op += plan9SizeSuffix(s)
 	}
 
 	if inst.Broadcast {
@@ -200,6 +203,22 @@ func GoSyntax(inst Inst, pc uint64, symname SymLookup) string {
 	}
 
 	return rep + prefix + op
+}
+
+// plan9SizeSuffix returns the letter cmd/asm uses in a mnemonic for an
+// operand of the given width in bits, or "" for a width that has none.
+func plan9SizeSuffix(bits int) string {
+	switch bits {
+	case 8:
+		return "B"
+	case 16:
+		return "W"
+	case 32:
+		return "L"
+	case 64:
+		return "Q"
+	}
+	return ""
 }
 
 func plan9Arg(inst *Inst, pc uint64, symname func(uint64) (string, uint64), arg Arg) string {
