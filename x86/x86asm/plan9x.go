@@ -83,6 +83,8 @@ func GoSyntax(inst Inst, pc uint64, symname SymLookup) string {
 			op += "Q"
 		}
 		op += condition
+	} else if condition := plan9SET[inst.Op]; condition != "" {
+		op = "SET" + condition
 	} else if inst.Op == VFPCLASSPD || inst.Op == VFPCLASSPS || inst.Op == VCVTTPD2DQ || inst.Op == VCVTTPD2UDQ || inst.Op == VCVTTPD2QQ || inst.Op == VCVTTPD2UQQ || inst.Op == VCVTPD2DQ || inst.Op == VCVTPD2UDQ || inst.Op == VCVTPD2QQ || inst.Op == VCVTPD2UQQ || inst.Op == VCVTPD2PS {
 		vexL := 0
 		isEvex := false
@@ -294,24 +296,39 @@ func memArgToSymbol(a Mem, pc uint64, instrLen int, symname SymLookup) (string, 
 	return s, int64(disp) - int64(base)
 }
 
-var plan9CMOV = map[Op]string{
-	CMOVA:  "HI",
-	CMOVAE: "CC",
-	CMOVB:  "CS",
-	CMOVBE: "LS",
-	CMOVE:  "EQ",
-	CMOVNE: "NE",
-	CMOVG:  "GT",
-	CMOVGE: "GE",
-	CMOVL:  "LT",
-	CMOVLE: "LE",
-	CMOVO:  "OS",
-	CMOVNO: "OC",
-	CMOVS:  "MI",
-	CMOVNS: "PL",
-	CMOVP:  "PS",
-	CMOVNP: "PC",
+// plan9Cond lists the conditions by the names cmd/asm gives them, each
+// with the CMOVcc and the SETcc instruction that tests it.
+var plan9Cond = []struct {
+	name      string
+	cmov, set Op
+}{
+	{"HI", CMOVA, SETA},
+	{"CC", CMOVAE, SETAE},
+	{"CS", CMOVB, SETB},
+	{"LS", CMOVBE, SETBE},
+	{"EQ", CMOVE, SETE},
+	{"NE", CMOVNE, SETNE},
+	{"GT", CMOVG, SETG},
+	{"GE", CMOVGE, SETGE},
+	{"LT", CMOVL, SETL},
+	{"LE", CMOVLE, SETLE},
+	{"OS", CMOVO, SETO},
+	{"OC", CMOVNO, SETNO},
+	{"MI", CMOVS, SETS},
+	{"PL", CMOVNS, SETNS},
+	{"PS", CMOVP, SETP},
+	{"PC", CMOVNP, SETNP},
 }
+
+// plan9CMOV and plan9SET map the CMOVcc and the SETcc instructions to
+// the cmd/asm name of their condition.
+var plan9CMOV, plan9SET = func() (cmov, set map[Op]string) {
+	cmov, set = make(map[Op]string), make(map[Op]string)
+	for _, c := range plan9Cond {
+		cmov[c.cmov], set[c.set] = c.name, c.name
+	}
+	return cmov, set
+}()
 
 var plan9Suffix = [maxOp + 1]bool{
 	ADC:       true,
