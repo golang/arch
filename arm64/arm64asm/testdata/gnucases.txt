@@ -4755,3 +4755,19 @@ b77d0bd5|	dc cgdvadp, x23
 b97e0bd5|	dc cigdvac, x25
 3a7c0bd5|	dc cvap, x26
 3b7d0bd5|	dc cvadp, x27
+5f7ca1c8|	cas x1, xzr, [x2]
+ff7fa188|	cas w1, wzr, [sp]
+a37cbf08|	casb wzr, w3, [x5]
+ff7fa348|	cash w3, wzr, [sp]
+e8ffbfc8|	casl xzr, x8, [sp]
+5ffda988|	casl w9, wzr, [x10]
+6f7de7c8|	casa x7, x15, [x11]
+f37fea88|	casa w10, w19, [sp]
+c7fce5c8|	casal x5, x7, [x6]
+e7ffe588|	casal w5, w7, [sp]
+a8fcff48|	casalh wzr, w8, [x5]
+3ffde808|	casalb w8, wzr, [x9]
+437ce108|	casab w1, w3, [x2]
+437ce148|	casah w1, w3, [x2]
+43fca108|	caslb w1, w3, [x2]
+43fca148|	caslh w1, w3, [x2]

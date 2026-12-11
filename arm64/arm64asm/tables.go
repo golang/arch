@@ -42,6 +42,18 @@ const (
 	BR
 	BRK
 	BSL
+	CAS
+	CASA
+	CASAB
+	CASAH
+	CASAL
+	CASALB
+	CASALH
+	CASB
+	CASH
+	CASL
+	CASLB
+	CASLH
 	CBNZ
 	CBZ
 	CCMN
@@ -511,6 +523,18 @@ var opstr = [...]string{
 	BR:        "BR",
 	BRK:       "BRK",
 	BSL:       "BSL",
+	CAS:       "CAS",
+	CASA:      "CASA",
+	CASAB:     "CASAB",
+	CASAH:     "CASAH",
+	CASAL:     "CASAL",
+	CASALB:    "CASALB",
+	CASALH:    "CASALH",
+	CASB:      "CASB",
+	CASH:      "CASH",
+	CASL:      "CASL",
+	CASLB:     "CASLB",
+	CASLH:     "CASLH",
 	CBNZ:      "CBNZ",
 	CBZ:       "CBZ",
 	CCMN:      "CCMN",
@@ -1099,6 +1123,38 @@ var instFormats = [...]instFormat{
 	{0xfffffc1f, 0xd61f0000, BR, instArgs{arg_Xn}, nil},
 	// BRK #<imm>
 	{0xffe0001f, 0xd4200000, BRK, instArgs{arg_immediate_0_65535_imm16}, nil},
+	// CAS <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x88a07c00, CAS, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CAS <Xs>, <Xt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0xc8a07c00, CAS, instArgs{arg_Xs, arg_Xt, arg_Xns_mem}, nil},
+	// CASA <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x88e07c00, CASA, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASA <Xs>, <Xt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0xc8e07c00, CASA, instArgs{arg_Xs, arg_Xt, arg_Xns_mem}, nil},
+	// CASAB <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x08e07c00, CASAB, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASAH <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x48e07c00, CASAH, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASAL <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x88e0fc00, CASAL, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASAL <Xs>, <Xt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0xc8e0fc00, CASAL, instArgs{arg_Xs, arg_Xt, arg_Xns_mem}, nil},
+	// CASALB <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x08e0fc00, CASALB, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASALH <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x48e0fc00, CASALH, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASB <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x08a07c00, CASB, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASH <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x48a07c00, CASH, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASL <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x88a0fc00, CASL, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASL <Xs>, <Xt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0xc8a0fc00, CASL, instArgs{arg_Xs, arg_Xt, arg_Xns_mem}, nil},
+	// CASLB <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x08a0fc00, CASLB, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
+	// CASLH <Ws>, <Wt>, [<Xn|SP>{, #0}]
+	{0xffe0fc00, 0x48a0fc00, CASLH, instArgs{arg_Ws, arg_Wt, arg_Xns_mem}, nil},
 	// CBNZ <Wt>, <label>
 	{0xff000000, 0x35000000, CBNZ, instArgs{arg_Wt, arg_slabel_imm19_2}, nil},
 	// CBNZ <Xt>, <label>

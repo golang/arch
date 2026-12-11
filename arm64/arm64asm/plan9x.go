@@ -250,6 +250,17 @@ func GoSyntax(inst Inst, pc uint64, symname func(uint64) (string, uint64), text 
 	case STLXRB, STLXRH, STXRB, STXRH:
 		args[1], args[2] = args[2], args[1]
 
+	case CAS, CASA, CASAL, CASL:
+		if inst.Args[0].(Reg) <= WZR {
+			op += "W"
+		} else {
+			op += "D"
+		}
+		return op + " " + args[0] + ", " + args[2] + ", " + args[1]
+
+	case CASB, CASAB, CASALB, CASLB, CASH, CASAH, CASALH, CASLH:
+		return op + " " + args[0] + ", " + args[2] + ", " + args[1]
+
 	case BFI, BFXIL, SBFIZ, SBFX, UBFIZ, UBFX:
 		if r, ok := inst.Args[0].(Reg); ok {
 			rno := uint16(r)
